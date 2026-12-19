@@ -18,18 +18,56 @@ React Native 0.75.4 (CLI), React Navigation 6, Zustand, MMKV, Vector Icons, Type
 
 ## Quick Start
 ```bash
-npx react-native@latest init clinicapp --template react-native-template-typescript
-# Replace src/ with this src/ folder
+Node.js 22.11 or newer
 npm install
-# For iOS
-cd ios && pod install && cd ..
 
+# Terminal 1: start the local API
+npm run api
+
+# Terminal 2: start Metro
 npm start
-# In another terminal, run one platform:
-npm run android
-# or
+
+# Terminal 3: install iOS pods and run the app
+cd ios && pod install && cd ..
 npm run ios
 ```
+
+For Android, start an emulator or connect a device, then run `npm run android`.
+Before a production build, follow the Firebase setup below and add the required
+native Firebase configuration files.
+
+## Demo
+
+The 60-second demo shows the core clinic workflow with local test data:
+
+1. Open ClinicApp and sign in with `demo@clinicapp.com` / `Clinic@123`.
+2. Review the dashboard metrics and today's appointment schedule.
+3. Open **Patients**, search for a test patient, and view patient details.
+4. Open **Appointments** and show upcoming and completed visits.
+5. Use **Billing** or **Profile** to demonstrate the remaining app areas.
+
+ClinicApp demo: [demo.mp4](docs/demo/demo.mp4)
+
+### Screenshots
+
+The test account and mock data require no external database setup.
+
+![ClinicApp login](docs/screenshots/login.png)
+
+![ClinicApp dashboard](docs/screenshots/dashboard.png)
+
+![ClinicApp patients](docs/screenshots/patients.png)
+
+## Test Data
+
+Use the demo account above and these built-in records:
+
+- **Patients:** Aarav Sharma (Hypertension), Neha Gupta (Diabetes Type 2),
+  Rahul Mehta (Asthma)
+- **Doctors:** Dr. Priya Singh (Cardiologist), Dr. Ankit Verma
+  (Dermatologist), Dr. Sneha Patel (General Physician)
+- **Appointments:** Aarav Sharma at 10:30 AM, Neha Gupta at 11:15 AM,
+  and Rahul Mehta at 9:00 AM
 
 ### Run the API
 
